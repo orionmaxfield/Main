@@ -1,6 +1,7 @@
 # Orion Maxfield — site (generation 4: the shade)
 
-Eight files. No build step, no dependencies. Every page is self-contained and previews on its own.
+Eight pages plus `forms.js`, `thanks.html` and `404.html`. No build step, no dependencies. Every page
+is self-contained and previews on its own (`forms.js` is the one shared file: it wires the forms).
 
 ## The idea the whole site runs on
 
@@ -21,14 +22,18 @@ tree is never identified. Keep it that way.
 | `about.html` | The mountain, then who you are, then what this is and isn't |
 | `resources.html` | Tools, AI-as-a-tool-not-a-therapist, crisis lines, ARP |
 | `contact.html` | Form + email |
+| `thanks.html` | Where every form lands after a successful send (noindex) |
+| `404.html` | Not-found page. Cloudflare Pages serves it with a real 404 status for any unknown path (noindex) |
+| `forms.js` | The one shared script. Holds `FORMSPREE_ENDPOINT` and `CONTACT_EMAIL`; wires every form (honeypot, subject line, redirect to `thanks.html`) |
 
 ## Before you go live — replace these
 
 | Where | What |
 |---|---|
 | `index.html`, `about.html` | Add your photo to the repo as `portrait.jpg` (exact name). Until then the space simply stays empty. |
-| `index.html`, `writing.html`, `start-here.html`, `writing/not-lazy.html` | `PASTE_YOUR_PROVIDER_FORM_URL_HERE` — your email provider's form URL (Buttondown / Kit / MailerLite) |
-| `contact.html` | `PASTE_YOUR_FORMSPREE_ENDPOINT_HERE` and `PASTE_YOUR_EMAIL_HERE` |
+| `forms.js` | `FORMSPREE_ENDPOINT` — create a form at [formspree.io](https://formspree.io) and paste its endpoint (`https://formspree.io/f/xxxxxxxx`) into the constant at the top. One form covers all five forms on the site; each submission's subject says which page it came from. Until it is set, every submit button is disabled and shows "This form isn't connected yet." |
+| `forms.js` | `CONTACT_EMAIL` — the address shown in that fallback line and under the contact form ("Or email me directly"). Empty = no address shown. |
+| `forms.js` | Optional `SIGNUP_ENDPOINT` — if you would rather the four signup forms post to an email provider (Buttondown / Kit / MailerLite), paste that provider's form URL here; the contact form keeps using Formspree. |
 | `writing/not-lazy.html`, `writing.html` | The word `Draft` → a real date when you publish |
 | Email provider | The Start Here signup promises **the seven-day sheet**. Make a one-page PDF and set it as the provider's welcome email before the form goes live. |
 | `writing.html` | Three "In progress" titles are placeholders for the first piece in each room. Write them or delete the `<li>`. |
@@ -36,6 +41,14 @@ tree is never identified. Keep it that way.
 **Supervisor review before publishing.** The doorway page names pornography and scrupulosity
 directly, and the About page tells the mountain story. Both are written to stay universal and
 non-confessional, but Utah pre-licensure advertising rules are your supervisor's call.
+
+## Hosting
+
+The site is the Cloudflare Pages project `orionmaxfield-com` (`orionmaxfield-com.pages.dev`),
+connected to this repo. A push to `main` goes live; a push to any other branch builds a preview at
+`https://<branch-with-slashes-as-dashes>.orionmaxfield-com.pages.dev`. `404.html` at the root is
+served with a 404 status for unknown paths. `docs/www-redirect.md` has the steps for sending
+`www.orionmaxfield.com` to the apex domain (a Cloudflare Redirect Rule, nothing in the repo).
 
 ## Uploading (replacing the old files on GitHub)
 
