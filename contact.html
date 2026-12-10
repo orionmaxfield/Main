@@ -93,7 +93,8 @@ input,textarea{font:inherit;font-size:1rem;padding:.85rem 1rem;border:1px solid 
 .fields input{flex:1 1 14rem}
 textarea{min-height:9rem;resize:vertical}
 .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
-.sr{position:absolute;left:-9999px}
+.sr,.hp{position:absolute;left:-9999px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
 /* entries */
 .entries{margin:1.5rem 0 0;padding:0;list-style:none}
 .entries li{border-top:1px solid var(--rule);padding:1.4rem 0}
@@ -161,19 +162,23 @@ footer a{color:var(--fg)}
     </section>
 
     <section class="sect" style="padding-top:2.5rem">
-      <!-- WIRING THIS UP: GitHub Pages can't process forms by itself. Make a free account
-           at formspree.io and paste the endpoint they give you into the action below.
-           Until then, the email link underneath works fine. -->
-      <form class="measure" action="PASTE_YOUR_FORMSPREE_ENDPOINT_HERE" method="post">
+      <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT and CONTACT_EMAIL. Paste the
+           Formspree endpoint there once and every form on the site comes alive. Until then the
+           button is disabled and the "not connected yet" line shows. -->
+      <form class="measure" data-formspree="contact" data-thanks="thanks.html" method="post">
         <div class="fields" style="margin:0 0 .6rem">
-          <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-          <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+          <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
         </div>
         <textarea name="message" placeholder="What's on your mind?" aria-label="Your message" required></textarea>
-        <div style="margin-top:.8rem"><button class="btn" type="submit">Send</button></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Message from orionmaxfield.com (contact page)">
+        <div style="margin-top:.8rem"><button class="btn" type="submit" disabled>Send</button></div>
+        <p class="note form-soon">This form isn't connected yet.</p>
+        <p class="note form-error" role="alert" hidden>Something went wrong sending that. Please try again in a minute.</p>
       </form>
-      <p class="note">Or email me directly:
-        <a href="mailto:PASTE_YOUR_EMAIL_HERE">PASTE_YOUR_EMAIL_HERE</a></p>
+      <p class="note" data-email-line hidden>Or email me directly:
+        <a data-contact-email href="#"></a></p>
       <p class="note" style="margin-top:2rem">If you're in crisis, please don't wait on me.
         Call or text 988. Someone answers right away.</p>
     </section>
@@ -192,5 +197,6 @@ footer a{color:var(--fg)}
     </footer>
   </div>
 </div>
+<script src="forms.js" defer></script>
 </body>
 </html>
