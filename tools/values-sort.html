@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Values sort — Orion Maxfield</title>
+<meta name="claude:search" content="A free interactive values card sort. You sort about fifty value cards one at a time, narrow to a top ten, choose three to five core values, describe each and name a small step, then see a choice point summary. Big deep green card on a white page, like a deck of flashcards.">
+<meta name="description" content="A free, private values card sort from acceptance and commitment therapy. Sort the cards, find your core values, and pick one small step toward each. Nothing you type leaves your browser.">
+<meta property="og:title" content="Values sort — Orion Maxfield">
+<meta property="og:description" content="A free, private values card sort from acceptance and commitment therapy. Sort the cards, find your core values, and pick one small step toward each. Nothing you type leaves your browser.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://orionmaxfield.com/tools/values-sort">
+<meta name="theme-color" content="#1B332C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B332C'/%3E%3Ccircle cx='40' cy='26' r='14' fill='%23EEF3EC'/%3E%3Cellipse cx='30' cy='44' rx='20' ry='9' fill='%2314271F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,300;1,7..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --measure:38rem; --wrap:72rem;
+  --bg:#F4F5F1; --fg:#12201B; --muted:#4A5952; --rule:#C9D1CB;
+  --link:#225744; --btn:#12201B; --btn-fg:#F4F5F1; --field:#FFFFFF; --field-b:#9AA8A0;
+}
+.glare{--bg:#FFFFFF; --fg:#000000; --muted:#2B2B2B; --rule:#000000; --link:#000000;
+  --btn:#000000; --btn-fg:#FFFFFF; --field:#FFFFFF; --field-b:#000000;}
+.shade{--bg:#1B332C; --fg:#EEF3EC; --muted:#BFD0C4; --rule:#3E5D51; --link:#E4F0E7;
+  --btn:#EEF3EC; --btn-fg:#1B332C; --field:#22403A; --field-b:#6E8F82;}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#131916; --fg:#EEF1EC; --muted:#B0BDB4; --rule:#2F3A34; --link:#A5D3BD;
+    --btn:#EEF1EC; --btn-fg:#131916; --field:#1B2320; --field-b:#4E5E56;}
+  .glare{--bg:#000000; --fg:#FFFFFF; --muted:#D8D8D8; --rule:#FFFFFF; --link:#FFFFFF;
+    --btn:#FFFFFF; --btn-fg:#000000; --field:#111111; --field-b:#FFFFFF;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);
+  font-size:1.1875rem;line-height:1.65;font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;}
+.band{background:var(--bg);color:var(--fg)}
+.shade.band{background-image:
+  radial-gradient(60rem 30rem at 12% 8%, rgba(255,255,255,.07), transparent 62%),
+  radial-gradient(44rem 24rem at 88% 72%, rgba(255,255,255,.05), transparent 60%),
+  radial-gradient(30rem 18rem at 58% 42%, rgba(0,0,0,.20), transparent 66%);}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.25rem,5vw,3.5rem)}
+.measure{max-width:var(--measure)}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;padding:.6rem 1rem;background:var(--fg);color:var(--bg);z-index:9}
+.skip:focus{left:1rem;top:1rem}
+p{margin:0 0 1.25em}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0 0 .6em;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,4.6rem);line-height:1.02}
+h2{font-size:clamp(1.75rem,4vw,2.7rem);margin-top:0}
+h3{font-size:1.35rem}
+em{font-style:italic}
+.site-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:.6rem 1.5rem;padding:1.5rem 0 1.25rem}
+.brand{font-family:var(--serif);font-weight:500;font-size:1.15rem;text-decoration:none;color:var(--fg);letter-spacing:-.005em}
+.brand:hover{text-decoration:underline}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.35rem}
+nav a{font-family:var(--sans);font-size:.95rem;text-decoration:none;color:var(--fg)}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+/* hero moods */
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3.5rem,8vw,6rem)}
+.hero h1{max-width:18ch}
+.lede{font-size:clamp(1.2rem,2.1vw,1.45rem);line-height:1.5;max-width:34rem;margin-top:1.6rem}
+.cue{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin-top:3rem;display:flex;align-items:center;gap:.6rem}
+.cue svg{width:1rem;height:1rem;flex:none}
+.sect{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.sect h2{max-width:22ch}
+.btn{display:inline-block;font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.2;
+  padding:.95rem 1.4rem;background:var(--btn);color:var(--btn-fg);text-decoration:none;border:0;
+  border-radius:3px;cursor:pointer}
+.btn:hover{filter:brightness(.92);text-decoration:none}
+.btn-note{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:1rem 0 0}
+/* paths */
+.paths{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:0 3rem}
+@media (min-width:46rem){.paths{grid-template-columns:1fr 1fr}}
+.paths li{border-top:1px solid var(--rule);padding:1.4rem 0 1.6rem}
+.paths a{font-size:1.45rem;font-weight:500;line-height:1.2;text-decoration:none;color:var(--fg)}
+.paths a:hover{text-decoration:underline}
+.paths p{margin:.5rem 0 0;color:var(--muted);font-size:1.05rem;line-height:1.5}
+/* about strip */
+.strip{display:flex;gap:1.75rem;align-items:flex-start;flex-wrap:wrap}
+.portrait{width:7.5rem;height:7.5rem;object-fit:cover;border-radius:2px;flex:none;background:var(--rule)}
+.strip > div{flex:1 1 20rem}
+/* forms */
+.fields{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 0;max-width:34rem}
+input,textarea{font:inherit;font-size:1rem;padding:.85rem 1rem;border:1px solid var(--field-b);
+  background:var(--field);color:var(--fg);border-radius:3px;width:100%}
+.fields input{flex:1 1 14rem}
+textarea{min-height:9rem;resize:vertical}
+.note{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
+.sr{position:absolute;left:-9999px}
+/* entries */
+.entries{margin:1.5rem 0 0;padding:0;list-style:none}
+.entries li{border-top:1px solid var(--rule);padding:1.4rem 0}
+.entry-title{font-size:1.45rem;font-weight:500;line-height:1.2;text-decoration:none;color:var(--fg)}
+.entry-title:hover{text-decoration:underline}
+.entry-dek{margin:.5rem 0 .4rem;color:var(--muted);font-size:1.05rem;line-height:1.5}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.soon{color:var(--muted);font-style:italic}
+.path-head{margin-top:3.5rem}
+.path-head h2{font-size:1.9rem;margin-bottom:.3em}
+.path-head p{color:var(--muted);max-width:var(--measure)}
+/* article */
+article{max-width:var(--measure)}
+article h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+.byline{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:1rem 0 2.5rem}
+.opener::first-letter{float:left;font-size:4.2em;line-height:.82;padding:.08em .1em 0 0;font-weight:500}
+article h2{font-size:1.6rem;margin:2.6rem 0 .7rem}
+blockquote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:3px solid var(--fg);
+  font-size:1.35rem;line-height:1.4;font-style:italic}
+blockquote p{margin:0}
+.endmark{display:block;width:.9rem;height:.9rem;background:var(--fg);margin:2.5rem 0 0}
+/* exercise */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.5rem 0 0;max-width:var(--measure)}
+.steps li{counter-increment:s;position:relative;padding:0 0 1.4rem 3rem;border:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05em;font-family:var(--sans);
+  font-weight:600;font-size:1rem;width:2rem;height:2rem;border:1px solid var(--fg);border-radius:50%;
+  display:grid;place-items:center}
+.kind{max-width:34rem;margin:1.5rem 0 0}
+.kind label{display:block;font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:.9rem 0 .35rem}
+.kind-out{margin-top:1.4rem;padding:1.2rem 1.4rem;border:1px solid var(--rule);border-radius:3px;display:none}
+.kind-out.show{display:block}
+.kind-out ol{margin:0;padding-left:1.3rem;font-size:1.2rem}
+.kind-out li{margin:.3rem 0}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.linkish{background:none;border:0;padding:0;font:inherit;font-family:var(--sans);font-size:.95rem;
+  color:var(--link);text-decoration:underline;cursor:pointer}
+/* footer */
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--rule)}
+footer p{font-family:var(--sans);font-size:.9rem;color:var(--muted);max-width:44rem;margin:0 0 .6rem}
+footer a{color:var(--fg)}
+.two{display:grid;gap:2.5rem}
+@media (min-width:52rem){.two{grid-template-columns:1fr 1fr}}
+
+/* tools */
+.tool{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.tsec{border-top:1px solid var(--rule);padding:1.6rem 0 1.8rem;max-width:44rem}
+.tsec h2{font-size:1.5rem;margin:0 0 .3em;display:flex;gap:.8rem;align-items:baseline}
+.tsec h2 .n{font-family:var(--sans);font-size:.95rem;font-weight:600;flex:none;width:2rem;height:2rem;
+  border:1px solid var(--fg);border-radius:50%;display:inline-grid;place-items:center}
+.hint{color:var(--muted);font-size:1.02rem;line-height:1.5;margin:0 0 .9rem}
+.tsec label{display:block;font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:.9rem 0 .35rem}
+textarea{min-height:6.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0;padding:0;list-style:none}
+.chip{font-family:var(--sans);font-size:.95rem;min-height:44px;padding:.55rem .95rem;border:1px solid var(--field-b);
+  background:var(--field);color:var(--fg);border-radius:999px;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip small{display:block;font-size:.8rem;opacity:.8;font-weight:400}
+.trap{border-radius:6px;max-width:20rem}
+.rate{display:flex;align-items:center;gap:1rem;margin-top:.4rem}
+.rate input[type=range]{flex:1;padding:0;border:0;background:none;accent-color:var(--fg);min-height:44px}
+.rate output{font-family:var(--sans);font-weight:600;min-width:3.2rem;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.card-out{margin-top:1.4rem;padding:1.4rem 1.5rem;border:1px solid var(--fg);border-radius:4px;max-width:44rem}
+.card-out h3{margin:.2rem 0 .8rem}
+.card-out dl{margin:0}
+.card-out dt{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-top:.9rem}
+.card-out dd{margin:.2rem 0 0;white-space:pre-wrap}
+.status{font-family:var(--sans);font-size:.92rem;color:var(--muted);min-height:1.4em;margin:.8rem 0 0}
+.saved{list-style:none;padding:0;margin:1rem 0 0;max-width:44rem}
+.saved li{border-top:1px solid var(--rule);padding:.9rem 0;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.saved .meta{display:block}
+.private{display:flex;gap:.6rem;align-items:flex-start;font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:1.6rem 0 0;max-width:36rem}
+.private svg{flex:none;width:1.1rem;height:1.1rem;margin-top:.15rem}
+@media print{
+  .site-head,.no-print,footer .no-print,.shade,.skip{display:none!important}
+  body{font-size:12pt}
+  .card-out{border:1px solid #000}
+}
+/* values sort */
+.stagebar{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;margin:0 0 2rem;font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+.stagebar li[aria-current]{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+.deck{max-width:34rem}
+.vcard{background:var(--shade-bg,#1B332C);color:#EEF3EC;border-radius:10px;padding:clamp(1.8rem,6vw,3rem) clamp(1.4rem,5vw,2.5rem);
+  min-height:15rem;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 18px 40px -18px rgba(18,32,27,.45)}
+.vcard .count{font-family:var(--sans);font-size:.85rem;opacity:.75;margin:0 0 1rem}
+.vcard h2{font-size:clamp(2rem,7vw,3rem);margin:0 0 .4rem}
+.vcard p{margin:0;font-size:1.15rem;line-height:1.45;opacity:.92}
+.bar{height:4px;background:var(--rule);border-radius:2px;margin:1.2rem 0 0;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--fg);transition:width .2s}
+.sortbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1rem}
+.sortbtns .btn{padding:.9rem .5rem;text-align:center;min-height:52px}
+.keys{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+.pick{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.5rem;max-width:50rem}
+.pick .chip{width:100%;border-radius:6px;min-height:56px}
+.counter{font-family:var(--sans);font-weight:600;margin:1rem 0 0}
+.core{border-top:1px solid var(--rule);padding:1.4rem 0;max-width:44rem}
+.core h3{font-size:1.6rem;margin:0 0 .2rem}
+.core .def{color:var(--muted);margin:0 0 .6rem;font-size:1.02rem}
+.core label{display:block;font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:.9rem 0 .35rem}
+.cp{display:grid;gap:1rem;margin:1rem 0 0;max-width:44rem}
+@media (min-width:44rem){.cp{grid-template-columns:1fr 1fr}}
+.cp div{border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem}
+.cp h4{font-family:var(--sans);font-size:.95rem;margin:0 0 .5rem}
+.cp ul{margin:0;padding-left:1.1rem}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band stone">
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="../index.html">Orion Maxfield</a>
+      <nav aria-label="Site"><ul><li><a href="../start-here.html">Start here</a></li><li><a href="../if-youre-here.html">If you're here</a></li><li><a href="../writing.html">Writing</a></li><li><a href="../about.html">About</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    </header>
+  </div>
+</div>
+<main id="main">
+<div class="band glare">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:clamp(2.5rem,6vw,4rem)">
+      <p class="meta">Free tool &middot; about 15 minutes</p>
+      <h1>Find the few things you'd want your life to stand for.</h1>
+      <p class="lede">Willpower runs out. A reason doesn't. Sort these cards one at a time, narrow
+        them to the handful that matter most, and leave with one small step toward each. This is
+        the values sort used in acceptance and commitment therapy, made for your phone.</p>
+      <p class="private"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1a5 5 0 0 0-5 5v3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 0 1 6 0v3H7Z"/></svg>
+        Your answers stay in this browser. Nothing is sent to me or anyone else.</p>
+    </section>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap tool">
+    <ol class="stagebar" id="stagebar" aria-label="Steps"></ol>
+    <div id="stage" aria-live="polite"></div>
+    <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="band shade no-print">
+  <div class="wrap sect">
+    <div class="two">
+      <div class="measure">
+        <h2>What a value is, and isn't</h2>
+        <p>A goal is something you finish. A value is a direction you keep walking, like heading
+          west. You never arrive at "kindness." You just keep choosing it, today, in small ways.</p>
+        <p>That's why values help on hard nights. When an urge or a heavy mood shows up, you can
+          ask one question: what would a step toward what I care about look like, right now?</p>
+      </div>
+      <div class="measure">
+        <h2>What this isn't</h2>
+        <p>A tool, not treatment. It's a good thing to bring to a counselor, a friend or a leader
+          you trust, and talk through.</p>
+        <p>If tonight is bad, call or text <strong>988</strong>. Someone answers right away.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band no-print">
+  <div class="wrap sect" id="email">
+    <h2>Want the next tool when it's ready?</h2>
+    <p class="measure">One short email when something new is up. No schedule, no sales.</p>
+    <form class="fields" data-formspree="signup" method="post">
+      <label class="sr" for="signupEmail">Email address</label>
+      <input id="signupEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="_subject" value="New signup: values sort">
+      <input class="sr" type="text" name="_gotcha" tabindex="-1" aria-hidden="true">
+      <button class="btn" type="submit">Send me new tools</button>
+      <p class="note form-soon" hidden>This form isn't connected yet.</p>
+      <p class="note form-error" hidden>That didn't go through. Try again in a minute.</p>
+    </form>
+  </div>
+</div>
+</main>
+<div class="band">
+  <div class="wrap">
+    <footer>
+      <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
+        student in Utah, working under supervision, and I'm not accepting clients.
+        Nothing here replaces care from a licensed professional.</p>
+      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
+        &mdash; someone answers right away. <a href="../resources.html">More help here.</a></p>
+      <p>&copy; 2026 Orion Maxfield</p>
+    </footer>
+  </div>
+</div>
+<script>
+{
+  const KEY = "omx-values-sort";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  };
+
+  const VALUES = [
+    ["Acceptance", "Making room for what I can't change, including in myself."],
+    ["Adventure", "Trying new things and going new places."],
+    ["Authenticity", "Being the same person in private and in public."],
+    ["Brotherhood", "Having men in my life who know me and have my back."],
+    ["Calm", "A steady, unhurried mind."],
+    ["Challenge", "Doing hard things that stretch me."],
+    ["Compassion", "Caring about suffering, mine and others', and doing something about it."],
+    ["Connection", "Being close to people, not just near them."],
+    ["Contribution", "Leaving things better than I found them."],
+    ["Courage", "Doing what matters even when I'm afraid."],
+    ["Creativity", "Making things that didn't exist before."],
+    ["Curiosity", "Wanting to understand, asking questions."],
+    ["Discipline", "Keeping commitments to myself."],
+    ["Faith", "Trusting in God and living by that trust."],
+    ["Family", "Showing up for the people I belong to."],
+    ["Forgiveness", "Letting go of what I'm owed, including by myself."],
+    ["Freedom", "Choosing my own way, not being run by habits."],
+    ["Friendship", "Being a good friend and having good friends."],
+    ["Fun", "Play, laughter and enjoying life."],
+    ["Generosity", "Giving my time and resources freely."],
+    ["Gratitude", "Noticing what's good and saying so."],
+    ["Growth", "Becoming a little more of who I could be."],
+    ["Health", "Taking care of my body: sleep, food, movement."],
+    ["Honesty", "Telling the truth, even when it costs me."],
+    ["Hope", "Believing things can get better, and acting like it."],
+    ["Humility", "Knowing I don't know everything and being teachable."],
+    ["Humor", "Seeing the funny side, not taking myself too seriously."],
+    ["Integrity", "Living by what I say I believe."],
+    ["Justice", "Standing up for what's fair."],
+    ["Kindness", "Being gentle and warm in how I treat people."],
+    ["Leadership", "Helping others move in a good direction."],
+    ["Learning", "Always studying, reading and picking up new skills."],
+    ["Love", "Giving and receiving love, deeply."],
+    ["Loyalty", "Staying true to people who count on me."],
+    ["Mastery", "Getting really good at something."],
+    ["Patience", "Waiting well, with myself and others."],
+    ["Peace", "Inner quiet, and peace with the people around me."],
+    ["Presence", "Being fully here instead of somewhere on my phone."],
+    ["Purpose", "Having a reason to get up that's bigger than me."],
+    ["Reliability", "Being someone people can count on."],
+    ["Respect", "Treating people, and myself, with dignity."],
+    ["Responsibility", "Owning my choices and their results."],
+    ["Self-respect", "Treating myself like someone worth caring for."],
+    ["Service", "Using my strengths to lift other people."],
+    ["Simplicity", "Living with less clutter, inside and out."],
+    ["Spirituality", "Growing close to what's sacred."],
+    ["Stewardship", "Taking good care of what I've been given."],
+    ["Strength", "Being physically and emotionally strong for others."],
+    ["Teamwork", "Working well with others toward something shared."],
+    ["Trust", "Being trustworthy, and letting others in."],
+    ["Wisdom", "Seeing what matters and acting on it."],
+    ["Work", "Doing good, honest work and doing it well."],
+  ];
+  const DEF = Object.fromEntries(VALUES);
+  const STAGES = ["Sort", "Narrow", "Choose", "Make it real", "Your values"];
+  const fresh = () => ({ stage: 0, i: 0, piles: {}, top: [], core: [], notes: {}, hooks: "" });
+  let S = fresh();
+
+  const save = () => { store.set(S); window.claude?.hot?.snapshot?.(() => S); };
+  const status = m => { $("status").textContent = m || ""; };
+  const pile = p => VALUES.map(v => v[0]).filter(n => S.piles[n] === p);
+
+  const bar = () => { $("stagebar").innerHTML = STAGES.map((s, k) => `<li${k === S.stage ? ' aria-current="step"' : ""}>${k + 1}. ${s}</li>`).join(""); };
+
+  const views = {
+    0() { // sort
+      if (S.i >= VALUES.length) { go(1); return; }
+      const [name, def] = VALUES[S.i];
+      return `<div class="deck">
+        <div class="vcard"><p class="count">${S.i + 1} of ${VALUES.length}</p><h2>${name}</h2><p>${def}</p></div>
+        <div class="bar" aria-hidden="true"><span style="width:${(S.i / VALUES.length) * 100}%"></span></div>
+        <div class="sortbtns">
+          <button class="btn ghost" data-sort="no">Not very</button>
+          <button class="btn ghost" data-sort="mid">Important</button>
+          <button class="btn" data-sort="very">Very</button>
+        </div>
+        <div class="row"><button class="linkish" data-act="back" ${S.i ? "" : "disabled"}>Undo last</button>
+          <button class="linkish" data-act="restart">Start over</button></div>
+        <p class="keys">Go with your gut. Ask: is this how I want to live, not how I think I should?
+          On a keyboard, press 1, 2 or 3.</p></div>`;
+    },
+    1() { // narrow to top 10
+      let pool = pile("very");
+      if (pool.length < 5) pool = pool.concat(pile("mid"));
+      const n = S.top.length;
+      return `<h2>Narrow it to your top ten</h2>
+        <p class="hint measure">You marked ${pile("very").length} as very important. Tap up to ten that
+          feel most like you.${pile("very").length < 5 ? " I've added your important ones too, so you have enough to choose from." : ""}</p>
+        <ul class="pick">${pool.map(v => `<li><button class="chip" aria-pressed="${S.top.includes(v)}" data-top="${v}">${v}</button></li>`).join("")}</ul>
+        <p class="counter">${n} of 10 chosen</p>
+        <div class="btns"><button class="btn" data-act="next" ${n >= 3 ? "" : "disabled"}>Next</button>
+          <button class="btn ghost" data-act="prev">Back to sorting</button></div>`;
+    },
+    2() { // pick 3-5
+      const n = S.core.length;
+      return `<h2>Now choose your core three to five</h2>
+        <p class="hint measure">If you could only keep a few, which would you hold onto? These are the
+          ones you'll come back to when a night gets hard.</p>
+        <ul class="pick">${S.top.map(v => `<li><button class="chip" aria-pressed="${S.core.includes(v)}" data-core="${v}">${v}<small>${DEF[v]}</small></button></li>`).join("")}</ul>
+        <p class="counter">${n} of 5 chosen</p>
+        <div class="btns"><button class="btn" data-act="next" ${n >= 3 ? "" : "disabled"}>Next</button>
+          <button class="btn ghost" data-act="prev">Back</button></div>`;
+    },
+    3() { // describe
+      return `<h2>Put each one in your own words</h2>
+        <p class="hint measure">A value only helps if you know what it looks like on an ordinary Tuesday.
+          Short answers are fine.</p>
+        ${S.core.map((v, k) => { const o = S.notes[v] || {}; return `<div class="core">
+          <h3>${v}</h3><p class="def">${DEF[v]}</p>
+          <label for="mean${k}">What does this look like for me on a good day?</label>
+          <textarea id="mean${k}" data-note="${v}" data-f="mean" placeholder="I put my phone away at dinner and actually listen.">${esc(o.mean)}</textarea>
+          <label for="step${k}">One small step toward it this week</label>
+          <input id="step${k}" type="text" data-note="${v}" data-f="step" value="${esc(o.step)}" placeholder="Call my brother on Thursday.">
+        </div>`; }).join("")}
+        <div class="core"><h3>What pulls you away?</h3>
+          <p class="def">The thoughts, feelings, urges or situations that hook you and pull you off course.
+            Naming them takes away some of their power.</p>
+          <label for="hooks">My usual hooks</label>
+          <textarea id="hooks" data-hooks placeholder="Late nights alone with my phone. The thought 'what's the point.' Feeling bored after work.">${esc(S.hooks)}</textarea></div>
+        <div class="btns"><button class="btn" data-act="next">See my values</button>
+          <button class="btn ghost" data-act="prev">Back</button></div>`;
+    },
+    4() { // result
+      return `<div class="card-out" id="card"><p class="meta">${esc(S.date || "")}</p><h3>The life I'm choosing</h3><dl>
+        ${S.core.map(v => { const o = S.notes[v] || {}; return `<dt>${v}</dt><dd>${esc(o.mean || DEF[v])}${o.step ? "\nThis week: " + esc(o.step) : ""}</dd>`; }).join("")}
+        </dl></div>
+        <h2 style="font-size:1.5rem;margin-top:2.5rem">Your choice point</h2>
+        <p class="hint measure">When a hook shows up, you're at a choice point. You can't always choose the
+          feeling, but you can choose the next move.</p>
+        <div class="cp">
+          <div><h4>When this shows up</h4><p style="margin:0;white-space:pre-wrap">${esc(S.hooks || "Not written yet.")}</p></div>
+          <div><h4>Toward moves I can make</h4><ul>${S.core.map(v => `<li>${esc((S.notes[v] || {}).step || "A small step toward " + v.toLowerCase())}</li>`).join("")}</ul></div>
+        </div>
+        <div class="btns no-print">
+          <button class="btn" data-act="copy">Copy</button>
+          <button class="btn ghost" data-act="print">Print or save as PDF</button>
+          <a class="btn ghost" id="mail" href="${mailto()}">Email it to myself</a>
+          <button class="btn ghost" data-act="prev">Edit</button>
+          <button class="btn ghost" data-act="restart">Start over</button>
+        </div>
+        <p class="keys no-print">Your answers are kept in this browser, so you can come back to them.
+          Clearing your browser data removes them.</p>`;
+    },
+  };
+
+  const asText = () => ["MY VALUES" + (S.date ? " - " + S.date : ""), "",
+    ...S.core.map(v => { const o = S.notes[v] || {}; return v.toUpperCase() + "\n" + (o.mean || DEF[v]) + (o.step ? "\nThis week: " + o.step : "") + "\n"; }),
+    "What pulls me away: " + (S.hooks || "-"), "", "Made with the free values sort at orionmaxfield.com"].join("\n");
+  const mailto = () => "mailto:?subject=" + encodeURIComponent("My values") + "&body=" + encodeURIComponent(asText());
+
+  const draw = () => { bar(); const html = views[S.stage](); if (html !== undefined) $("stage").innerHTML = html; };
+  const go = k => { S.stage = k; if (k === 4) S.date = new Date().toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); save(); status(""); draw(); $("stagebar").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+
+  const sort = p => { if (S.stage !== 0 || S.i >= VALUES.length) return; S.piles[VALUES[S.i][0]] = p; S.i++; save(); draw(); };
+
+  $("stage").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.sort) return sort(b.dataset.sort);
+    if (b.dataset.top) {
+      const v = b.dataset.top;
+      if (S.top.includes(v)) S.top = S.top.filter(x => x !== v);
+      else if (S.top.length < 10) S.top.push(v); else return status("That's ten. Tap one to swap it out first.");
+      S.core = S.core.filter(x => S.top.includes(x)); status(""); save(); return draw();
+    }
+    if (b.dataset.core) {
+      const v = b.dataset.core;
+      if (S.core.includes(v)) S.core = S.core.filter(x => x !== v);
+      else if (S.core.length < 5) S.core.push(v); else return status("Five is the most. Tap one to swap it out first.");
+      status(""); save(); return draw();
+    }
+    const a = b.dataset.act;
+    if (a === "back" && S.i > 0) { S.i--; delete S.piles[VALUES[S.i][0]]; save(); draw(); }
+    if (a === "next") go(S.stage + 1);
+    if (a === "prev") { if (S.stage === 1) { S.i = Math.max(0, VALUES.length - 1); delete S.piles[VALUES[S.i][0]]; } go(S.stage - 1); }
+    if (a === "restart") { S = fresh(); save(); draw(); status("Started fresh."); }
+    if (a === "copy") navigator.clipboard.writeText(asText()).then(() => status("Copied. Paste it anywhere you keep notes."), () => status("Copy didn't work here. Select the card above and copy it by hand."));
+    if (a === "print") { try { window.print(); } catch (err) { status("Printing isn't available here."); } }
+  });
+  $("stage").addEventListener("input", e => {
+    const t = e.target;
+    if (t.dataset.note) { S.notes[t.dataset.note] = Object.assign({}, S.notes[t.dataset.note], { [t.dataset.f]: t.value }); save(); }
+    if (t.dataset.hooks !== undefined) { S.hooks = t.value; save(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (S.stage !== 0 || e.target.closest("input,textarea")) return;
+    if (e.key === "1") sort("no"); if (e.key === "2") sort("mid"); if (e.key === "3") sort("very");
+  });
+
+  document.querySelectorAll("form[data-formspree]").forEach(f => {
+    f.addEventListener("submit", e => { if (!f.getAttribute("action")) { e.preventDefault(); const s = f.querySelector(".form-soon"); if (s) s.hidden = false; } });
+  });
+
+  const start = d => { const saved = d && d.piles ? d : store.get(); if (saved && saved.piles) S = Object.assign(fresh(), saved); draw(); };
+  const hot = window.claude?.hot;
+  if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
