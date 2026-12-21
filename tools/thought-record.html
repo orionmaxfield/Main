@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thought record — Orion Maxfield</title>
+<meta name="claude:search" content="A free interactive CBT thought record. You write what happened, rate your feelings, name the thought, spot thinking traps, weigh the evidence and write a balanced thought, then save, copy, print or email the result. Clean serif page in white and deep green.">
+<meta name="description" content="A free, private thought record from cognitive behavioral therapy. Catch a heavy thought, check it against the evidence, and choose your next step. Nothing you type leaves your browser.">
+<meta property="og:title" content="Thought record — Orion Maxfield">
+<meta property="og:description" content="A free, private thought record from cognitive behavioral therapy. Catch a heavy thought, check it against the evidence, and choose your next step. Nothing you type leaves your browser.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://orionmaxfield.com/tools/thought-record">
+<meta name="theme-color" content="#1B332C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B332C'/%3E%3Ccircle cx='40' cy='26' r='14' fill='%23EEF3EC'/%3E%3Cellipse cx='30' cy='44' rx='20' ry='9' fill='%2314271F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,300;1,7..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --measure:38rem; --wrap:72rem;
+  --bg:#F4F5F1; --fg:#12201B; --muted:#4A5952; --rule:#C9D1CB;
+  --link:#225744; --btn:#12201B; --btn-fg:#F4F5F1; --field:#FFFFFF; --field-b:#9AA8A0;
+}
+.glare{--bg:#FFFFFF; --fg:#000000; --muted:#2B2B2B; --rule:#000000; --link:#000000;
+  --btn:#000000; --btn-fg:#FFFFFF; --field:#FFFFFF; --field-b:#000000;}
+.shade{--bg:#1B332C; --fg:#EEF3EC; --muted:#BFD0C4; --rule:#3E5D51; --link:#E4F0E7;
+  --btn:#EEF3EC; --btn-fg:#1B332C; --field:#22403A; --field-b:#6E8F82;}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#131916; --fg:#EEF1EC; --muted:#B0BDB4; --rule:#2F3A34; --link:#A5D3BD;
+    --btn:#EEF1EC; --btn-fg:#131916; --field:#1B2320; --field-b:#4E5E56;}
+  .glare{--bg:#000000; --fg:#FFFFFF; --muted:#D8D8D8; --rule:#FFFFFF; --link:#FFFFFF;
+    --btn:#FFFFFF; --btn-fg:#000000; --field:#111111; --field-b:#FFFFFF;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);
+  font-size:1.1875rem;line-height:1.65;font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;}
+.band{background:var(--bg);color:var(--fg)}
+.shade.band{background-image:
+  radial-gradient(60rem 30rem at 12% 8%, rgba(255,255,255,.07), transparent 62%),
+  radial-gradient(44rem 24rem at 88% 72%, rgba(255,255,255,.05), transparent 60%),
+  radial-gradient(30rem 18rem at 58% 42%, rgba(0,0,0,.20), transparent 66%);}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.25rem,5vw,3.5rem)}
+.measure{max-width:var(--measure)}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;padding:.6rem 1rem;background:var(--fg);color:var(--bg);z-index:9}
+.skip:focus{left:1rem;top:1rem}
+p{margin:0 0 1.25em}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0 0 .6em;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.5vw,4.6rem);line-height:1.02}
+h2{font-size:clamp(1.75rem,4vw,2.7rem);margin-top:0}
+h3{font-size:1.35rem}
+em{font-style:italic}
+.site-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:.6rem 1.5rem;padding:1.5rem 0 1.25rem}
+.brand{font-family:var(--serif);font-weight:500;font-size:1.15rem;text-decoration:none;color:var(--fg);letter-spacing:-.005em}
+.brand:hover{text-decoration:underline}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.35rem}
+nav a{font-family:var(--sans);font-size:.95rem;text-decoration:none;color:var(--fg)}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+/* hero moods */
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3.5rem,8vw,6rem)}
+.hero h1{max-width:18ch}
+.lede{font-size:clamp(1.2rem,2.1vw,1.45rem);line-height:1.5;max-width:34rem;margin-top:1.6rem}
+.cue{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin-top:3rem;display:flex;align-items:center;gap:.6rem}
+.cue svg{width:1rem;height:1rem;flex:none}
+.sect{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.sect h2{max-width:22ch}
+.btn{display:inline-block;font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.2;
+  padding:.95rem 1.4rem;background:var(--btn);color:var(--btn-fg);text-decoration:none;border:0;
+  border-radius:3px;cursor:pointer}
+.btn:hover{filter:brightness(.92);text-decoration:none}
+.btn-note{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:1rem 0 0}
+/* paths */
+.paths{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:0 3rem}
+@media (min-width:46rem){.paths{grid-template-columns:1fr 1fr}}
+.paths li{border-top:1px solid var(--rule);padding:1.4rem 0 1.6rem}
+.paths a{font-size:1.45rem;font-weight:500;line-height:1.2;text-decoration:none;color:var(--fg)}
+.paths a:hover{text-decoration:underline}
+.paths p{margin:.5rem 0 0;color:var(--muted);font-size:1.05rem;line-height:1.5}
+/* about strip */
+.strip{display:flex;gap:1.75rem;align-items:flex-start;flex-wrap:wrap}
+.portrait{width:7.5rem;height:7.5rem;object-fit:cover;border-radius:2px;flex:none;background:var(--rule)}
+.strip > div{flex:1 1 20rem}
+/* forms */
+.fields{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 0;max-width:34rem}
+input,textarea{font:inherit;font-size:1rem;padding:.85rem 1rem;border:1px solid var(--field-b);
+  background:var(--field);color:var(--fg);border-radius:3px;width:100%}
+.fields input{flex:1 1 14rem}
+textarea{min-height:9rem;resize:vertical}
+.note{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
+.sr{position:absolute;left:-9999px}
+/* entries */
+.entries{margin:1.5rem 0 0;padding:0;list-style:none}
+.entries li{border-top:1px solid var(--rule);padding:1.4rem 0}
+.entry-title{font-size:1.45rem;font-weight:500;line-height:1.2;text-decoration:none;color:var(--fg)}
+.entry-title:hover{text-decoration:underline}
+.entry-dek{margin:.5rem 0 .4rem;color:var(--muted);font-size:1.05rem;line-height:1.5}
+.meta{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.soon{color:var(--muted);font-style:italic}
+.path-head{margin-top:3.5rem}
+.path-head h2{font-size:1.9rem;margin-bottom:.3em}
+.path-head p{color:var(--muted);max-width:var(--measure)}
+/* article */
+article{max-width:var(--measure)}
+article h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+.byline{font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:1rem 0 2.5rem}
+.opener::first-letter{float:left;font-size:4.2em;line-height:.82;padding:.08em .1em 0 0;font-weight:500}
+article h2{font-size:1.6rem;margin:2.6rem 0 .7rem}
+blockquote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:3px solid var(--fg);
+  font-size:1.35rem;line-height:1.4;font-style:italic}
+blockquote p{margin:0}
+.endmark{display:block;width:.9rem;height:.9rem;background:var(--fg);margin:2.5rem 0 0}
+/* exercise */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.5rem 0 0;max-width:var(--measure)}
+.steps li{counter-increment:s;position:relative;padding:0 0 1.4rem 3rem;border:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05em;font-family:var(--sans);
+  font-weight:600;font-size:1rem;width:2rem;height:2rem;border:1px solid var(--fg);border-radius:50%;
+  display:grid;place-items:center}
+.kind{max-width:34rem;margin:1.5rem 0 0}
+.kind label{display:block;font-family:var(--sans);font-size:.9rem;color:var(--muted);margin:.9rem 0 .35rem}
+.kind-out{margin-top:1.4rem;padding:1.2rem 1.4rem;border:1px solid var(--rule);border-radius:3px;display:none}
+.kind-out.show{display:block}
+.kind-out ol{margin:0;padding-left:1.3rem;font-size:1.2rem}
+.kind-out li{margin:.3rem 0}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.linkish{background:none;border:0;padding:0;font:inherit;font-family:var(--sans);font-size:.95rem;
+  color:var(--link);text-decoration:underline;cursor:pointer}
+/* footer */
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--rule)}
+footer p{font-family:var(--sans);font-size:.9rem;color:var(--muted);max-width:44rem;margin:0 0 .6rem}
+footer a{color:var(--fg)}
+.two{display:grid;gap:2.5rem}
+@media (min-width:52rem){.two{grid-template-columns:1fr 1fr}}
+
+/* tools */
+.tool{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.tsec{border-top:1px solid var(--rule);padding:1.6rem 0 1.8rem;max-width:44rem}
+.tsec h2{font-size:1.5rem;margin:0 0 .3em;display:flex;gap:.8rem;align-items:baseline}
+.tsec h2 .n{font-family:var(--sans);font-size:.95rem;font-weight:600;flex:none;width:2rem;height:2rem;
+  border:1px solid var(--fg);border-radius:50%;display:inline-grid;place-items:center}
+.hint{color:var(--muted);font-size:1.02rem;line-height:1.5;margin:0 0 .9rem}
+.tsec label{display:block;font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:.9rem 0 .35rem}
+textarea{min-height:6.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0;padding:0;list-style:none}
+.chip{font-family:var(--sans);font-size:.95rem;min-height:44px;padding:.55rem .95rem;border:1px solid var(--field-b);
+  background:var(--field);color:var(--fg);border-radius:999px;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip small{display:block;font-size:.8rem;opacity:.8;font-weight:400}
+.trap{border-radius:6px;max-width:20rem}
+.rate{display:flex;align-items:center;gap:1rem;margin-top:.4rem}
+.rate input[type=range]{flex:1;padding:0;border:0;background:none;accent-color:var(--fg);min-height:44px}
+.rate output{font-family:var(--sans);font-weight:600;min-width:3.2rem;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.card-out{margin-top:1.4rem;padding:1.4rem 1.5rem;border:1px solid var(--fg);border-radius:4px;max-width:44rem}
+.card-out h3{margin:.2rem 0 .8rem}
+.card-out dl{margin:0}
+.card-out dt{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-top:.9rem}
+.card-out dd{margin:.2rem 0 0;white-space:pre-wrap}
+.status{font-family:var(--sans);font-size:.92rem;color:var(--muted);min-height:1.4em;margin:.8rem 0 0}
+.saved{list-style:none;padding:0;margin:1rem 0 0;max-width:44rem}
+.saved li{border-top:1px solid var(--rule);padding:.9rem 0;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.saved .meta{display:block}
+.private{display:flex;gap:.6rem;align-items:flex-start;font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:1.6rem 0 0;max-width:36rem}
+.private svg{flex:none;width:1.1rem;height:1.1rem;margin-top:.15rem}
+@media print{
+  .site-head,.no-print,footer .no-print,.shade,.skip{display:none!important}
+  body{font-size:12pt}
+  .card-out{border:1px solid #000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band stone">
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="../index.html">Orion Maxfield</a>
+      <nav aria-label="Site"><ul><li><a href="../start-here.html">Start here</a></li><li><a href="../if-youre-here.html">If you're here</a></li><li><a href="../writing.html">Writing</a></li><li><a href="../about.html">About</a></li><li><a href="../resources.html" aria-current="page">Resources</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    </header>
+  </div>
+</div>
+<main id="main">
+<div class="band glare">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:clamp(2.5rem,6vw,4rem)">
+      <p class="meta">Free tool &middot; about 10 minutes</p>
+      <h1>Catch the thought. Check it. Choose your next step.</h1>
+      <p class="lede">When a feeling hits hard, there's almost always a thought riding underneath
+        it. A thought record slows that thought down so you can look at it, instead of just
+        believing it. It's one of the most tested tools in cognitive behavioral therapy, and
+        you can do it right here.</p>
+      <p class="private"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1a5 5 0 0 0-5 5v3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 0 1 6 0v3H7Z"/></svg>
+        Everything you type stays in this browser. Nothing is sent to me or anyone else.</p>
+    </section>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap tool">
+    <form id="tr" autocomplete="off" novalidate>
+      <section class="tsec">
+        <h2><span class="n">1</span>What happened?</h2>
+        <p class="hint">Just the facts a camera would catch. Where were you, who was there, what
+          set it off? Keep it to a sentence or two.</p>
+        <label for="situation">The situation</label>
+        <textarea id="situation" placeholder="Sunday night, alone in my room after a long week. Scrolled for an hour and slipped."></textarea>
+      </section>
+
+      <section class="tsec">
+        <h2><span class="n">2</span>What did you feel?</h2>
+        <p class="hint">Tap any that fit, or write your own. Then rate how strong it was.</p>
+        <ul class="chips" id="feelChips"></ul>
+        <label for="feelings">Feelings, in your words</label>
+        <input id="feelings" type="text" placeholder="Ashamed, empty, a little angry">
+        <label for="before">How strong, right then? (0 to 100)</label>
+        <div class="rate"><input id="before" type="range" min="0" max="100" step="5" value="70"><output for="before" id="beforeOut">70</output></div>
+      </section>
+
+      <section class="tsec">
+        <h2><span class="n">3</span>What went through your mind?</h2>
+        <p class="hint">Write down the thoughts as they actually sounded in your head, even the harsh
+          ones. Then underline the "hot" one: the thought that hurt the most.</p>
+        <label for="thoughts">The thoughts</label>
+        <textarea id="thoughts" placeholder="I'll never change. I've tried a hundred times. Something is wrong with me."></textarea>
+        <label for="hot">The hot thought</label>
+        <input id="hot" type="text" placeholder="Something is wrong with me.">
+      </section>
+
+      <section class="tsec">
+        <h2><span class="n">4</span>Does it fall into a thinking trap?</h2>
+        <p class="hint">Minds under stress take the same shortcuts. Tap any you notice. Spotting one
+          doesn't mean the thought is false. It means it's worth a second look.</p>
+        <ul class="chips" id="trapChips"></ul>
+      </section>
+
+      <section class="tsec">
+        <h2><span class="n">5</span>Look at the evidence</h2>
+        <p class="hint">Be a fair judge, not a prosecutor. Facts only, on both sides.</p>
+        <label for="evFor">What supports the hot thought?</label>
+        <textarea id="evFor" placeholder="I slipped again tonight."></textarea>
+        <label for="evAgainst">What doesn't fit it?</label>
+        <textarea id="evAgainst" placeholder="I went 19 days before this. I reached out to a friend last week. People who are 'broken' don't keep trying."></textarea>
+      </section>
+
+      <section class="tsec">
+        <h2><span class="n">6</span>Write a more balanced thought</h2>
+        <p class="hint">Not a forced positive one. A truer one, that holds the evidence on both
+          sides. If you're stuck, try one of these:</p>
+        <ul class="chips" id="promptChips"></ul>
+        <label for="balanced">A more balanced thought</label>
+        <textarea id="balanced" placeholder="I slipped, and I'm disappointed. It doesn't erase 19 days. I'm someone who is learning, not someone who is broken."></textarea>
+        <label for="believe">How much do you believe it? (0 to 100)</label>
+        <div class="rate"><input id="believe" type="range" min="0" max="100" step="5" value="50"><output for="believe" id="believeOut">50</output></div>
+      </section>
+
+      <section class="tsec">
+        <h2><span class="n">7</span>Re-rate, and pick one small step</h2>
+        <p class="hint">How strong is the feeling now? It doesn't need to be zero. Then choose one
+          small thing you can do in the next day that moves you toward who you want to be.</p>
+        <label for="after">How strong now? (0 to 100)</label>
+        <div class="rate"><input id="after" type="range" min="0" max="100" step="5" value="50"><output for="after" id="afterOut">50</output></div>
+        <label for="step">One small step</label>
+        <input id="step" type="text" placeholder="Text Sam tomorrow and go to the gym before work.">
+        <div class="btns no-print">
+          <button class="btn" type="submit">See my record</button>
+          <button class="btn ghost" type="button" id="clear">Start over</button>
+        </div>
+      </section>
+    </form>
+
+    <section id="result" hidden>
+      <div class="card-out" id="card"></div>
+      <div class="btns no-print">
+        <button class="btn" type="button" id="save">Save on this device</button>
+        <button class="btn ghost" type="button" id="copy">Copy</button>
+        <button class="btn ghost" type="button" id="print">Print or save as PDF</button>
+        <a class="btn ghost" id="mail" href="#">Email it to myself</a>
+      </div>
+      <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="no-print" id="history" hidden>
+      <h2 style="font-size:1.5rem;margin-top:3rem">Saved on this device</h2>
+      <ul class="saved" id="savedList"></ul>
+    </section>
+  </div>
+</div>
+
+<div class="band shade no-print">
+  <div class="wrap sect">
+    <div class="two">
+      <div class="measure">
+        <h2>Why this helps</h2>
+        <p>You can't argue with a thought you haven't noticed. Writing it down puts a little space
+          between you and it, and in that space you get a choice. Practiced over weeks, that space
+          gets bigger and comes faster.</p>
+        <p>This version follows the classic thought record used in cognitive behavioral therapy,
+          the same one taught in the workbook <em>Mind Over Mood</em> by Greenberger and Padesky.</p>
+      </div>
+      <div class="measure">
+        <h2>What this isn't</h2>
+        <p>A tool, not treatment. If you notice the same heavy thoughts week after week, that's
+          worth bringing to a counselor. You don't have to carry it by yourself.</p>
+        <p>If tonight is bad, call or text <strong>988</strong>. Someone answers right away.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band no-print">
+  <div class="wrap sect" id="email">
+    <h2>Want the next tool when it's ready?</h2>
+    <p class="measure">One short email when something new is up. No schedule, no sales.</p>
+    <form class="fields" data-formspree="signup" method="post">
+      <label class="sr" for="signupEmail">Email address</label>
+      <input id="signupEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="_subject" value="New signup: thought record">
+      <input class="sr" type="text" name="_gotcha" tabindex="-1" aria-hidden="true">
+      <button class="btn" type="submit">Send me new tools</button>
+      <p class="note form-soon" hidden>This form isn't connected yet.</p>
+      <p class="note form-error" hidden>That didn't go through. Try again in a minute.</p>
+    </form>
+  </div>
+</div>
+</main>
+<div class="band">
+  <div class="wrap">
+    <footer>
+      <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
+        student in Utah, working under supervision, and I'm not accepting clients.
+        Nothing here replaces care from a licensed professional.</p>
+      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
+        &mdash; someone answers right away. <a href="../resources.html">More help here.</a></p>
+      <p>&copy; 2026 Orion Maxfield</p>
+    </footer>
+  </div>
+</div>
+<script>
+{
+  const KEY_DRAFT = "omx-thought-record-draft";
+  const KEY_SAVED = "omx-thought-records";
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const FEELINGS = ["Anxious", "Ashamed", "Sad", "Lonely", "Empty", "Angry", "Guilty", "Frustrated", "Hopeless", "Numb"];
+  const TRAPS = [
+    ["All-or-nothing", "If it isn't perfect, it's a failure."],
+    ["Fortune telling", "Predicting it will go badly."],
+    ["Mind reading", "Assuming you know what others think."],
+    ["Labeling", "\"I'm a loser\" instead of \"I made a mistake.\""],
+    ["Should statements", "Rules that leave no room to be human."],
+    ["Catastrophizing", "Jumping to the worst case."],
+    ["Discounting the good", "\"That doesn't count.\""],
+    ["Feelings as facts", "\"I feel worthless, so I must be.\""],
+  ];
+  const PROMPTS = [
+    "What would I say to a friend who thought this?",
+    "What would I tell myself a year from now?",
+    "Is there another way to read what happened?",
+    "What's one thing I'm leaving out?",
+  ];
+  const FIELDS = ["situation", "feelings", "before", "thoughts", "hot", "evFor", "evAgainst", "balanced", "believe", "after", "step"];
+  let traps = [];
+
+  // chips
+  $("feelChips").innerHTML = FEELINGS.map(f => `<li><button type="button" class="chip" aria-pressed="false" data-feel="${f}">${f}</button></li>`).join("");
+  $("trapChips").innerHTML = TRAPS.map(([t, d]) => `<li><button type="button" class="chip trap" aria-pressed="false" data-trap="${t}">${t}<small>${d}</small></button></li>`).join("");
+  $("promptChips").innerHTML = PROMPTS.map(p => `<li><button type="button" class="chip" data-prompt="${esc(p)}">${p}</button></li>`).join("");
+
+  const feelList = () => $("feelings").value.split(",").map(s => s.trim()).filter(Boolean);
+  const syncFeelChips = () => {
+    const cur = feelList().map(s => s.toLowerCase());
+    document.querySelectorAll("[data-feel]").forEach(b => b.setAttribute("aria-pressed", cur.includes(b.dataset.feel.toLowerCase())));
+  };
+  const syncTrapChips = () => document.querySelectorAll("[data-trap]").forEach(b => b.setAttribute("aria-pressed", traps.includes(b.dataset.trap)));
+  const syncOutputs = () => ["before", "believe", "after"].forEach(id => { $(id + "Out").textContent = $(id).value; });
+
+  const state = () => { const s = { traps: traps.slice() }; FIELDS.forEach(f => { s[f] = $(f).value; }); return s; };
+  const load = s => {
+    if (!s) return;
+    FIELDS.forEach(f => { if (s[f] != null) $(f).value = s[f]; });
+    traps = Array.isArray(s.traps) ? s.traps : [];
+    syncFeelChips(); syncTrapChips(); syncOutputs();
+  };
+  const saveDraft = () => { store.set(KEY_DRAFT, state()); window.claude?.hot?.snapshot?.(() => state()); };
+
+  document.addEventListener("click", e => {
+    const f = e.target.closest("[data-feel]");
+    if (f) {
+      let cur = feelList();
+      const i = cur.findIndex(x => x.toLowerCase() === f.dataset.feel.toLowerCase());
+      if (i >= 0) cur.splice(i, 1); else cur.push(f.dataset.feel);
+      $("feelings").value = cur.join(", ");
+      syncFeelChips(); saveDraft();
+    }
+    const t = e.target.closest("[data-trap]");
+    if (t) {
+      const n = t.dataset.trap;
+      traps = traps.includes(n) ? traps.filter(x => x !== n) : traps.concat(n);
+      syncTrapChips(); saveDraft();
+    }
+    const p = e.target.closest("[data-prompt]");
+    if (p) {
+      const b = $("balanced");
+      if (!b.value.trim()) b.placeholder = p.dataset.prompt;
+      b.focus();
+    }
+  });
+  $("tr").addEventListener("input", e => {
+    if (e.target.id === "feelings") syncFeelChips();
+    syncOutputs(); saveDraft();
+  });
+
+  const asText = s => [
+    "THOUGHT RECORD" + (s.date ? " - " + s.date : ""),
+    "",
+    "What happened: " + (s.situation || "-"),
+    "Feelings: " + (s.feelings || "-") + " (" + s.before + "/100)",
+    "Thoughts: " + (s.thoughts || "-"),
+    "Hot thought: " + (s.hot || "-"),
+    "Thinking traps: " + (s.traps.length ? s.traps.join(", ") : "none marked"),
+    "Evidence for: " + (s.evFor || "-"),
+    "Evidence against: " + (s.evAgainst || "-"),
+    "Balanced thought: " + (s.balanced || "-") + " (believe it " + s.believe + "/100)",
+    "Feeling now: " + s.after + "/100",
+    "One small step: " + (s.step || "-"),
+    "",
+    "Made with the free thought record at orionmaxfield.com",
+  ].join("\n");
+
+  const today = () => new Date().toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  const render = s => {
+    const row = (k, v) => `<dt>${k}</dt><dd>${esc(v || "-")}</dd>`;
+    $("card").innerHTML = `<p class="meta">${esc(s.date)}</p><h3>${esc(s.hot || "My thought record")}</h3><dl>` +
+      row("What happened", s.situation) +
+      row("Feelings", (s.feelings || "-") + `  ·  ${s.before} → ${s.after} out of 100`) +
+      row("Thinking traps", s.traps.join(", ") || "none marked") +
+      row("Evidence for", s.evFor) + row("Evidence against", s.evAgainst) +
+      row("Balanced thought", (s.balanced || "-") + `  ·  believe it ${s.believe}/100`) +
+      row("One small step", s.step) + `</dl>`;
+    $("mail").href = "mailto:?subject=" + encodeURIComponent("My thought record, " + s.date) + "&body=" + encodeURIComponent(asText(s));
+    $("result").hidden = false;
+  };
+  let current = null;
+  const status = m => { $("status").textContent = m; };
+
+  $("tr").addEventListener("submit", e => {
+    e.preventDefault();
+    current = Object.assign(state(), { date: today(), id: Date.now() });
+    render(current); status("");
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("save").addEventListener("click", () => {
+    if (!current) return;
+    const list = store.get(KEY_SAVED, []);
+    if (!list.some(r => r.id === current.id)) list.unshift(current);
+    status(store.set(KEY_SAVED, list) ? "Saved in this browser only. Clearing your browser data removes it." : "This browser won't let the page save. Use Copy or Email instead.");
+    drawSaved();
+  });
+  $("copy").addEventListener("click", async () => {
+    if (!current) return;
+    try { await navigator.clipboard.writeText(asText(current)); status("Copied. Paste it anywhere you keep notes."); }
+    catch (e) { status("Copy didn't work here. Select the record above and copy it by hand."); }
+  });
+  $("print").addEventListener("click", () => { try { window.print(); } catch (e) { status("Printing isn't available here."); } });
+  $("mail").addEventListener("click", () => status("This opens your own email app with the record filled in. Nothing passes through this site."));
+  $("clear").addEventListener("click", () => {
+    $("tr").reset(); traps = []; syncFeelChips(); syncTrapChips(); syncOutputs();
+    store.set(KEY_DRAFT, null); $("result").hidden = true; current = null;
+    window.scrollTo({ top: $("tr").offsetTop - 20, behavior: "smooth" });
+  });
+
+  const drawSaved = () => {
+    const list = store.get(KEY_SAVED, []);
+    $("history").hidden = !list.length;
+    $("savedList").innerHTML = list.map(r => `<li><div><strong>${esc(r.hot || "Thought record")}</strong><span class="meta">${esc(r.date)} · ${r.before} → ${r.after}</span></div>
+      <span><button type="button" class="linkish" data-open="${r.id}">Open</button> &nbsp; <button type="button" class="linkish" data-del="${r.id}">Delete</button></span></li>`).join("");
+  };
+  $("savedList").addEventListener("click", e => {
+    const list = store.get(KEY_SAVED, []);
+    const o = e.target.closest("[data-open]"), d = e.target.closest("[data-del]");
+    if (o) { current = list.find(r => String(r.id) === o.dataset.open); if (current) { render(current); $("result").scrollIntoView({ behavior: "smooth" }); } }
+    if (d) { store.set(KEY_SAVED, list.filter(r => String(r.id) !== d.dataset.del)); drawSaved(); }
+  });
+
+  // signup fallback until the site's forms.js wires it
+  document.querySelectorAll("form[data-formspree]").forEach(f => {
+    if (window.__formsWired) return;
+    f.addEventListener("submit", e => { if (!f.getAttribute("action")) { e.preventDefault(); const s = f.querySelector(".form-soon"); if (s) s.hidden = false; } });
+  });
+
+  const hot = window.claude?.hot;
+  const start = d => { load(d && d.situation !== undefined ? d : store.get(KEY_DRAFT, null)); drawSaved(); };
+  if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
