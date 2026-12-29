@@ -1,6 +1,7 @@
 # Orion Maxfield — site (generation 4: the shade)
 
-Eight files. No build step, no dependencies. Every page is self-contained and previews on its own.
+Eight pages plus `forms.js`, `thanks.html` and `404.html`. No build step, no dependencies. `forms.js` is
+the one shared file: it wires the forms and hides any promise of a reply until a form can send.
 
 ## The idea the whole site runs on
 
@@ -20,15 +21,19 @@ tree is never identified. Keep it that way.
 | `writing/not-lazy.html` | First essay |
 | `about.html` | The mountain, then who you are, then what this is and isn't |
 | `resources.html` | Tools, AI-as-a-tool-not-a-therapist, crisis lines, ARP |
-| `contact.html` | Form + email |
+| `contact.html` | Form + email. Says messages can't be taken yet until `forms.js` has an address |
+| `thanks.html` | Where every form lands after a successful send (noindex) |
+| `404.html` | Not-found page (sent with a real "not found" status) |
+| `forms.js` | Holds `FORMSPREE_ENDPOINT`, `CONTACT_EMAIL` and optional `SIGNUP_ENDPOINT` |
 
 ## Before you go live — replace these
 
 | Where | What |
 |---|---|
-| `index.html`, `about.html` | Add your photo to the repo as `portrait.jpg` (exact name). Until then the space simply stays empty. |
-| `index.html`, `writing.html`, `start-here.html`, `writing/not-lazy.html` | `PASTE_YOUR_PROVIDER_FORM_URL_HERE` — your email provider's form URL (Buttondown / Kit / MailerLite) |
-| `contact.html` | `PASTE_YOUR_FORMSPREE_ENDPOINT_HERE` and `PASTE_YOUR_EMAIL_HERE` |
+| `about.html` | Add your photo to the repo as `portrait.jpg` (exact name), then put the commented `<img>` line back. |
+| `forms.js` | `FORMSPREE_ENDPOINT`: create a form at formspree.io and paste its address at the top. One form covers all five on the site. Until then the forms, and the words that promise a reply or an email, stay hidden. |
+| `forms.js` | `CONTACT_EMAIL`: optional, shown on the contact page. |
+| `forms.js` | `SIGNUP_ENDPOINT`: optional, if the four signup forms should go to an email provider instead. |
 | `writing/not-lazy.html`, `writing.html` | The word `Draft` → a real date when you publish |
 | Email provider | The Start Here signup promises **the seven-day sheet**. Make a one-page PDF and set it as the provider's welcome email before the form goes live. |
 | `writing.html` | Three "In progress" titles are placeholders for the first piece in each room. Write them or delete the `<li>`. |
