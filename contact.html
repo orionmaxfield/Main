@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Orion Maxfield</title>
 <meta name="description" content="Get in touch about writing, speaking, or something that landed.">
+<link rel="canonical" href="https://orionmaxfield.com/contact">
 <meta property="og:title" content="Contact — Orion Maxfield">
 <meta property="og:description" content="Get in touch about writing, speaking, or something that landed.">
 <meta property="og:type" content="website">
@@ -93,7 +94,8 @@ input,textarea{font:inherit;font-size:1rem;padding:.85rem 1rem;border:1px solid 
 .fields input{flex:1 1 14rem}
 textarea{min-height:9rem;resize:vertical}
 .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
-.sr{position:absolute;left:-9999px}
+.sr,.hp{position:absolute;left:-9999px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
 /* entries */
 .entries{margin:1.5rem 0 0;padding:0;list-style:none}
 .entries li{border-top:1px solid var(--rule);padding:1.4rem 0}
@@ -154,28 +156,37 @@ footer a{color:var(--fg)}
   <div class="wrap">
     <section class="hero" style="padding-top:clamp(2rem,5vw,4rem);padding-bottom:0">
       <h1>Contact.</h1>
-      <p class="lede">For speaking, collaboration, a question about something I wrote, or
+      <p class="lede" data-when-form="contact" hidden>For speaking, collaboration, a question about something I wrote, or
         just to say a piece landed. I'm not accepting counseling clients yet, so this isn't
         the place for that. But if you're stuck finding care, write anyway and I'll point
         you somewhere useful.</p>
+      <p class="lede" data-when-no-form="contact">I can't take messages here yet. I'm not
+        accepting counseling clients yet, either.</p>
+      <p class="measure" data-when-no-form="contact">If you're stuck finding care, the
+        <a href="resources.html">Resources page</a> lists places that can help now.</p>
     </section>
 
     <section class="sect" style="padding-top:2.5rem">
-      <!-- WIRING THIS UP: GitHub Pages can't process forms by itself. Make a free account
-           at formspree.io and paste the endpoint they give you into the action below.
-           Until then, the email link underneath works fine. -->
-      <form class="measure" action="PASTE_YOUR_FORMSPREE_ENDPOINT_HERE" method="post">
+      <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT and CONTACT_EMAIL. Paste the
+           Formspree endpoint there once and every form on the site comes alive. Until then the
+           form stays hidden and the "can't take messages here yet" words show. -->
+      <div data-when-form="contact" hidden>
+      <form class="measure" data-formspree="contact" data-thanks="thanks.html" method="post">
         <div class="fields" style="margin:0 0 .6rem">
-          <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
-          <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+          <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
         </div>
         <textarea name="message" placeholder="What's on your mind?" aria-label="Your message" required></textarea>
-        <div style="margin-top:.8rem"><button class="btn" type="submit">Send</button></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Message from orionmaxfield.com (contact page)">
+        <div style="margin-top:.8rem"><button class="btn" type="submit" disabled>Send</button></div>
+        <p class="note form-soon">This form isn't connected yet.</p>
+        <p class="note form-error" role="alert" hidden>Something went wrong sending that. Please try again in a minute.</p>
       </form>
-      <p class="note">Or email me directly:
-        <a href="mailto:PASTE_YOUR_EMAIL_HERE">PASTE_YOUR_EMAIL_HERE</a></p>
+      <p class="note" data-email-line hidden>Or email me directly: </p>
+      </div>
       <p class="note" style="margin-top:2rem">If you're in crisis, please don't wait on me.
-        Call or text 988. Someone answers right away.</p>
+        Call or text <a href="tel:988">988</a>. Someone answers right away.</p>
     </section>
   </div>
 </div>
@@ -186,11 +197,12 @@ footer a{color:var(--fg)}
       <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
         student in Utah, working under supervision, and I'm not accepting clients.
         Nothing here replaces care from a licensed professional.</p>
-      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
+      <p>If tonight is bad, don't wait on a website. Call or text <a href="tel:988"><strong>988</strong></a>
         &mdash; someone answers right away. <a href="resources.html">More help here.</a></p>
       <p>&copy; 2026 Orion Maxfield</p>
     </footer>
   </div>
 </div>
+<script src="forms.js" defer></script>
 </body>
 </html>

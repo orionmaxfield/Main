@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Orion Maxfield</title>
 <meta name="description" content="Who's writing this, the mountain the whole site is built on, and what this is and isn't.">
+<link rel="canonical" href="https://orionmaxfield.com/about">
 <meta property="og:title" content="About — Orion Maxfield">
 <meta property="og:description" content="Who's writing this, the mountain the whole site is built on, and what this is and isn't.">
 <meta property="og:type" content="website">
@@ -194,7 +195,8 @@ footer a{color:var(--fg)}
 
         <h2 style="margin-top:3.5rem">Who's writing this</h2>
         <div class="strip" style="margin-bottom:1.5rem">
-          <img class="portrait" src="portrait.jpg" alt="Orion Maxfield" onerror="this.remove()">
+          <!-- Photo: add portrait.jpg to the repo, then put this line back:
+          <img class="portrait" src="portrait.jpg" alt="Orion Maxfield"> -->
           <div>
             <p style="margin:0">I'm Orion Maxfield. I've led nonprofits, coordinated research at
               a university, answered crisis calls, and worked as a psychiatric technician.
@@ -218,8 +220,9 @@ footer a{color:var(--fg)}
           counselor-in-training under supervision, not a licensed clinician, and I'm not
           accepting clients. When that changes, this page will say so plainly.</p>
 
-        <p>Until then: take what's useful, leave what isn't, and
-          <a href="contact.html">tell me if something landed</a>. I read everything.</p>
+        <p>Until then: take what's useful<span data-when-no-form="contact"> and leave what
+          isn't.</span><span data-when-form="contact" hidden>, leave what isn't, and
+          <a href="contact.html">tell me if something landed</a>. I read everything.</span></p>
       </div>
     </section>
   </div>
@@ -231,11 +234,12 @@ footer a{color:var(--fg)}
       <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
         student in Utah, working under supervision, and I'm not accepting clients.
         Nothing here replaces care from a licensed professional.</p>
-      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
+      <p>If tonight is bad, don't wait on a website. Call or text <a href="tel:988"><strong>988</strong></a>
         &mdash; someone answers right away. <a href="resources.html">More help here.</a></p>
       <p>&copy; 2026 Orion Maxfield</p>
     </footer>
   </div>
 </div>
+<script src="forms.js" defer></script>
 </body>
 </html>

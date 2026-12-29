@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start here: the first kind thing — Orion Maxfield</title>
 <meta name="description" content="Before you change a single behavior, change the sentence you say to yourself. A ten-minute exercise for men who've been cruel to themselves for a long time.">
+<link rel="canonical" href="https://orionmaxfield.com/start-here">
 <meta property="og:title" content="Start here: the first kind thing — Orion Maxfield">
 <meta property="og:description" content="Before you change a single behavior, change the sentence you say to yourself. A ten-minute exercise for men who've been cruel to themselves for a long time.">
 <meta property="og:type" content="website">
@@ -93,7 +94,9 @@ input,textarea{font:inherit;font-size:1rem;padding:.85rem 1rem;border:1px solid 
 .fields input{flex:1 1 14rem}
 textarea{min-height:9rem;resize:vertical}
 .note{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
-.sr{position:absolute;left:-9999px}
+.sr,.hp{position:absolute;left:-9999px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.fields .note{flex:1 1 100%;margin:.2rem 0 0}
 /* entries */
 .entries{margin:1.5rem 0 0;padding:0;list-style:none}
 .entries li{border-top:1px solid var(--rule);padding:1.4rem 0}
@@ -222,18 +225,23 @@ footer a{color:var(--fg)}
   </div>
 </div>
 
-<div class="band shade">
+<div class="band shade" data-when-form="signup" hidden>
   <div class="wrap">
     <section class="sect">
       
       <h2>Want the whole week on one page?</h2>
       <p class="measure">I put the seven days on a single printable sheet: a line for each day, the one rule, and what to do on the day you skip. Leave your email and I'll send it, plus new pieces and tools when they're up.</p>
-      <!-- WIRING THIS UP: create a free account with an email provider (Buttondown, Kit,
-           or MailerLite) and replace the action URL below with the one they give you. -->
-      <form class="fields" action="PASTE_YOUR_PROVIDER_FORM_URL_HERE" method="post">
+      <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT. Paste the Formspree
+           endpoint there once and every form on the site comes alive. Until then this
+           signup stays hidden. -->
+      <form class="fields" data-formspree="signup" data-thanks="thanks.html" method="post">
         <label class="sr" for="email">Email address</label>
         <input id="email" type="email" name="email" placeholder="you@example.com" required>
-        <button class="btn" type="submit">Send me the seven-day sheet</button>
+        <button class="btn" type="submit" disabled>Send me the seven-day sheet</button>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Seven-day sheet request from orionmaxfield.com (start here)">
+        <p class="note form-soon">This form isn't connected yet.</p>
+        <p class="note form-error" role="alert" hidden>Something went wrong sending that. Please try again in a minute.</p>
       </form>
       <p class="note">Unsubscribe any time. I don't share your address with anyone.</p>
     </section>
@@ -288,11 +296,12 @@ footer a{color:var(--fg)}
       <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
         student in Utah, working under supervision, and I'm not accepting clients.
         Nothing here replaces care from a licensed professional.</p>
-      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
+      <p>If tonight is bad, don't wait on a website. Call or text <a href="tel:988"><strong>988</strong></a>
         &mdash; someone answers right away. <a href="resources.html">More help here.</a></p>
       <p>&copy; 2026 Orion Maxfield</p>
     </footer>
   </div>
 </div>
+<script src="forms.js" defer></script>
 </body>
 </html>
