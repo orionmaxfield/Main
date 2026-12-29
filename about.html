@@ -218,8 +218,9 @@ footer a{color:var(--fg)}
           counselor-in-training under supervision, not a licensed clinician, and I'm not
           accepting clients. When that changes, this page will say so plainly.</p>
 
-        <p>Until then: take what's useful, leave what isn't, and
-          <a href="contact.html">tell me if something landed</a>. I read everything.</p>
+        <p>Until then: take what's useful<span data-when-no-form="contact"> and leave what
+          isn't.</span><span data-when-form="contact" hidden>, leave what isn't, and
+          <a href="contact.html">tell me if something landed</a>. I read everything.</span></p>
       </div>
     </section>
   </div>
@@ -237,5 +238,6 @@ footer a{color:var(--fg)}
     </footer>
   </div>
 </div>
+<script src="forms.js" defer></script>
 </body>
 </html>

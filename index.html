@@ -246,12 +246,17 @@ footer a{color:var(--fg)}
   <div class="wrap">
     <section class="mp-block" style="padding-top:0" aria-label="Keep going">
       <h2>Keep going.</h2>
+      <div data-when-no-form="signup">
+        <p><a class="btn" href="start-here.html">Start here: the first kind thing</a></p>
+        <p class="btn-note">Ten minutes. Nothing to sign up for.</p>
+      </div>
+      <div data-when-form="signup" hidden>
       <p class="measure">When you&rsquo;re ready for more than the mirror, there&rsquo;s
         a printable worksheet that continues the exercise &mdash; one small step a day,
         for a week. I&rsquo;ll send it to you.</p>
       <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT. Paste the Formspree
-           endpoint there once and every form on the site comes alive. Until then the
-           button is disabled and the "not connected yet" line shows. -->
+           endpoint there once and every form on the site comes alive. Until then this
+           signup stays hidden. -->
       <form class="fields" data-formspree="signup" data-thanks="thanks.html" method="post">
         <label class="sr" for="email">Email address</label>
         <input id="email" type="email" name="email" placeholder="you@example.com" required>
@@ -262,6 +267,7 @@ footer a{color:var(--fg)}
         <p class="note form-error" role="alert" hidden>Something went wrong sending that. Please try again in a minute.</p>
       </form>
       <p class="note">No schedule, no funnel, nothing for sale. Unsubscribe any time.</p>
+      </div>
     </section>
   </div>
 </div>

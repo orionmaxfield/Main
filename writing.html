@@ -204,13 +204,13 @@ footer a{color:var(--fg)}
       </ul>
     </section>
 
-    <section class="sect">
+    <section class="sect" data-when-form="signup" hidden>
 
       <h2>One short thing when it's up.</h2>
       <p class="measure">I send new pieces and tools when I publish them. No schedule, no funnel, nothing for sale.</p>
       <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT. Paste the Formspree
-           endpoint there once and every form on the site comes alive. Until then the
-           button is disabled and the "not connected yet" line shows. -->
+           endpoint there once and every form on the site comes alive. Until then this
+           signup stays hidden. -->
       <form class="fields" data-formspree="signup" data-thanks="thanks.html" method="post">
         <label class="sr" for="email">Email address</label>
         <input id="email" type="email" name="email" placeholder="you@example.com" required>

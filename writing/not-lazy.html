@@ -251,15 +251,15 @@ footer a{color:var(--fg)}
   </div>
 </div>
 
-<div class="band shade">
+<div class="band shade" data-when-form="signup" hidden>
   <div class="wrap">
     <section class="sect">
 
       <h2>If this one landed.</h2>
       <p class="measure">I'll send you the next piece when it's up, and the first kind thing if you haven't done it yet. That's all this list does.</p>
       <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT. Paste the Formspree
-           endpoint there once and every form on the site comes alive. Until then the
-           button is disabled and the "not connected yet" line shows. -->
+           endpoint there once and every form on the site comes alive. Until then this
+           signup stays hidden. -->
       <form class="fields" data-formspree="signup" data-thanks="../thanks.html" method="post">
         <label class="sr" for="email">Email address</label>
         <input id="email" type="email" name="email" placeholder="you@example.com" required>

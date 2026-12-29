@@ -155,16 +155,21 @@ footer a{color:var(--fg)}
   <div class="wrap">
     <section class="hero" style="padding-top:clamp(2rem,5vw,4rem);padding-bottom:0">
       <h1>Contact.</h1>
-      <p class="lede">For speaking, collaboration, a question about something I wrote, or
+      <p class="lede" data-when-form="contact" hidden>For speaking, collaboration, a question about something I wrote, or
         just to say a piece landed. I'm not accepting counseling clients yet, so this isn't
         the place for that. But if you're stuck finding care, write anyway and I'll point
         you somewhere useful.</p>
+      <p class="lede" data-when-no-form="contact">I can't take messages here yet. I'm not
+        accepting counseling clients yet, either.</p>
+      <p class="measure" data-when-no-form="contact">If you're stuck finding care, the
+        <a href="resources.html">Resources page</a> lists places that can help now.</p>
     </section>
 
     <section class="sect" style="padding-top:2.5rem">
       <!-- WIRING THIS UP: forms.js (repo root) holds FORMSPREE_ENDPOINT and CONTACT_EMAIL. Paste the
            Formspree endpoint there once and every form on the site comes alive. Until then the
-           button is disabled and the "not connected yet" line shows. -->
+           form stays hidden and the "can't take messages here yet" words show. -->
+      <div data-when-form="contact" hidden>
       <form class="measure" data-formspree="contact" data-thanks="thanks.html" method="post">
         <div class="fields" style="margin:0 0 .6rem">
           <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
@@ -179,6 +184,7 @@ footer a{color:var(--fg)}
       </form>
       <p class="note" data-email-line hidden>Or email me directly:
         <a data-contact-email href="#"></a></p>
+      </div>
       <p class="note" style="margin-top:2rem">If you're in crisis, please don't wait on me.
         Call or text 988. Someone answers right away.</p>
     </section>

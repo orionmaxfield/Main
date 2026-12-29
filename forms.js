@@ -4,7 +4,8 @@
 // Orion: create the form at formspree.io and paste the endpoint here.
 // It looks like "https://formspree.io/f/abcdwxyz". One Formspree form is enough for the
 // whole site: every submission carries a _subject line that says which page it came from.
-// While this is empty, every form shows "coming soon" with a disabled button.
+// While this is empty, the forms and the words that promise a reply or an email stay hidden,
+// and a short honest line shows instead. Paste the endpoint and they all come back.
 var FORMSPREE_ENDPOINT = "";
 
 // Orion: the address you want visitors to use. Shown in the "coming soon" fallback and on
@@ -26,6 +27,20 @@ var SIGNUP_ENDPOINT = "";
     a.href = "mailto:" + CONTACT_EMAIL;
     a.textContent = CONTACT_EMAIL;
     line.hidden = false;
+  });
+
+  // Show or hide the words around each form, so the page never promises what it can't do.
+  // [data-when-form="contact|signup"] starts hidden and shows once that form can send.
+  // [data-when-no-form="contact|signup"] shows until then.
+  var canSend = {
+    contact: /^https:\/\//.test(FORMSPREE_ENDPOINT) || hasEmail(),
+    signup: /^https:\/\//.test(SIGNUP_ENDPOINT || FORMSPREE_ENDPOINT)
+  };
+  document.querySelectorAll("[data-when-form]").forEach(function (el) {
+    el.hidden = !canSend[el.dataset.whenForm];
+  });
+  document.querySelectorAll("[data-when-no-form]").forEach(function (el) {
+    el.hidden = canSend[el.dataset.whenNoForm];
   });
 
   document.querySelectorAll("form[data-formspree]").forEach(function (form) {
