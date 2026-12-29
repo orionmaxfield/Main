@@ -1,14 +1,14 @@
 // forms.js — the one place the site's forms are wired up.
 // Loaded by index.html, start-here.html, writing.html, writing/not-lazy.html and contact.html.
 //
-// Orion: create the form at formspree.io and paste the endpoint here.
+// The form address goes here (formspree.io).
 // It looks like "https://formspree.io/f/abcdwxyz". One Formspree form is enough for the
 // whole site: every submission carries a _subject line that says which page it came from.
 // While this is empty, the forms and the words that promise a reply or an email stay hidden,
 // and a short honest line shows instead. Paste the endpoint and they all come back.
 var FORMSPREE_ENDPOINT = "";
 
-// Orion: the address you want visitors to use. Shown in the "coming soon" fallback and on
+// The address visitors can use. Shown in the "coming soon" fallback and on
 // the contact page ("Or email me directly"). Leave empty to show no address.
 var CONTACT_EMAIL = "";
 
