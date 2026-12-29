@@ -20,13 +20,14 @@ var SIGNUP_ENDPOINT = "";
 (function () {
   function hasEmail() { return /.+@.+\..+/.test(CONTACT_EMAIL); }
 
-  // "Or email me directly" on the contact page, and any other [data-contact-email] link.
-  document.querySelectorAll("[data-contact-email]").forEach(function (a) {
-    var line = a.closest("[data-email-line]") || a;
-    if (!hasEmail()) { line.hidden = true; return; }
+  // "Or email me directly" on the contact page. The link is added only when there is an address.
+  document.querySelectorAll("[data-email-line]").forEach(function (line) {
+    line.hidden = !hasEmail();
+    if (!hasEmail()) return;
+    var a = document.createElement("a");
     a.href = "mailto:" + CONTACT_EMAIL;
     a.textContent = CONTACT_EMAIL;
-    line.hidden = false;
+    line.appendChild(a);
   });
 
   // Show or hide the words around each form, so the page never promises what it can't do.
