@@ -136,6 +136,7 @@ footer p{font-family:var(--sans);font-size:.9rem;color:var(--muted);max-width:44
 footer a{color:var(--fg)}
 .two{display:grid;gap:2.5rem}
 @media (min-width:52rem){.two{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -164,7 +165,9 @@ footer a{color:var(--fg)}
       <!-- WIRING THIS UP: GitHub Pages can't process forms by itself. Make a free account
            at formspree.io and paste the endpoint they give you into the action below.
            Until then, the email link underneath works fine. -->
-      <form class="measure" action="PASTE_YOUR_FORMSPREE_ENDPOINT_HERE" method="post">
+      <p class="measure"><strong>I can&rsquo;t take messages through this site yet.</strong> If you&rsquo;re
+        stuck finding care, the <a href="resources.html">Resources page</a> lists good places to start.</p>
+      <form class="measure" action="PASTE_YOUR_FORMSPREE_ENDPOINT_HERE" method="post" hidden>
         <div class="fields" style="margin:0 0 .6rem">
           <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
           <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
@@ -172,10 +175,10 @@ footer a{color:var(--fg)}
         <textarea name="message" placeholder="What's on your mind?" aria-label="Your message" required></textarea>
         <div style="margin-top:.8rem"><button class="btn" type="submit">Send</button></div>
       </form>
-      <p class="note">Or email me directly:
+      <p class="note" hidden>Or email me directly:
         <a href="mailto:PASTE_YOUR_EMAIL_HERE">PASTE_YOUR_EMAIL_HERE</a></p>
       <p class="note" style="margin-top:2rem">If you're in crisis, please don't wait on me.
-        Call or text 988. Someone answers right away.</p>
+        Call or text 988, the Suicide &amp; Crisis Lifeline, any time, day or night.</p>
     </section>
   </div>
 </div>
@@ -186,9 +189,9 @@ footer a{color:var(--fg)}
       <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
         student in Utah, working under supervision, and I'm not accepting clients.
         Nothing here replaces care from a licensed professional.</p>
-      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
-        &mdash; someone answers right away. <a href="resources.html">More help here.</a></p>
-      <p>&copy; 2026 Orion Maxfield</p>
+      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>, the Suicide &amp; Crisis Lifeline,
+        any time, day or night. <a href="resources.html">More help here.</a></p>
+      <p>&copy; 2027 Orion Maxfield</p>
     </footer>
   </div>
 </div>
