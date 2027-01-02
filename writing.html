@@ -136,6 +136,7 @@ footer p{font-family:var(--sans);font-size:.9rem;color:var(--muted);max-width:44
 footer a{color:var(--fg)}
 .two{display:grid;gap:2.5rem}
 @media (min-width:52rem){.two{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -208,12 +209,13 @@ footer a{color:var(--fg)}
       <p class="measure">I send new pieces and tools when I publish them. No schedule, no funnel, nothing for sale.</p>
       <!-- WIRING THIS UP: create a free account with an email provider (Buttondown, Kit,
            or MailerLite) and replace the action URL below with the one they give you. -->
-      <form class="fields" action="PASTE_YOUR_PROVIDER_FORM_URL_HERE" method="post">
+      <form class="fields" action="PASTE_YOUR_PROVIDER_FORM_URL_HERE" method="post" hidden>
         <label class="sr" for="email">Email address</label>
         <input id="email" type="email" name="email" placeholder="you@example.com" required>
         <button class="btn" type="submit">Send me new pieces</button>
       </form>
-      <p class="note">Unsubscribe any time. I don't share your address with anyone.</p>
+      <p class="note" hidden>Unsubscribe any time. I don't share your address with anyone.</p>
+      <p class="note">The email list isn&rsquo;t open yet. Check back soon.</p>
     </section>
   </div>
 </div>
@@ -224,9 +226,9 @@ footer a{color:var(--fg)}
       <p>This site is writing, not therapy. I'm a clinical mental health counseling graduate
         student in Utah, working under supervision, and I'm not accepting clients.
         Nothing here replaces care from a licensed professional.</p>
-      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>
-        &mdash; someone answers right away. <a href="resources.html">More help here.</a></p>
-      <p>&copy; 2026 Orion Maxfield</p>
+      <p>If tonight is bad, don't wait on a website. Call or text <strong>988</strong>, the Suicide &amp; Crisis Lifeline,
+        any time, day or night. <a href="resources.html">More help here.</a></p>
+      <p>&copy; 2027 Orion Maxfield</p>
     </footer>
   </div>
 </div>
